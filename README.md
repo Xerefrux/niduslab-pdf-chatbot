@@ -12,7 +12,7 @@ The assessment focuses on four cases that ordinary text-only PDF search can miss
 - The 18 figures have saved descriptions with their caption, number, section, page and search terms. The descriptions are based on the visual pages in the supplied PDF, so a vision model is not needed at run time.
 - Formula and worked-example records are indexed separately. Supported calculations run in Python.
 - Local search uses word and character TF-IDF vectors, cosine similarity and source metadata boosts.
-- The optional Gemini adapter receives retrieved book passages. The application still works without an API key.
+- Gemini generates answers for supported questions after local retrieval. The application can still run in local evidence mode when no API key is configured.
 - The browser interface lets a reviewer open cited tables and figure descriptions.
 - The evaluation set contains 25 questions: five each for text, tables, figures, calculations and out-of-book questions.
 
@@ -63,9 +63,9 @@ docker compose up --build
 
 Docker configuration is included. Docker was not installed in the build environment, so the image and container were not tested.
 
-## Optional Gemini mode
+## Gemini answer generation
 
-The local evidence mode does not need a provider key. To enable Gemini, add a key to the local `.env` file:
+The current demo setup uses Gemini for supported questions that are not already handled by the local calculation or structured table and figure logic. The application still has a local evidence fallback. To use Gemini, add your key to the local `.env` file:
 
 ```dotenv
 GEMINI_API_KEY=your_key_here
@@ -73,9 +73,9 @@ GEMINI_MODEL=gemini-3.8-flash
 GEMINI_TIMEOUT_SECONDS=45
 ```
 
-The key is read from the environment and sent in the `x-goog-api-key` header. It is not stored in source code or returned by the application. The Gemini adapter uses the retrieved book passages as its context and falls back to the local evidence answer when the request fails or returns no text.
+The key is read from the environment and sent in the `x-goog-api-key` header. Keep it in your local `.env` file. Never commit that file or paste the key into the repository. The adapter sends the question and up to six retrieved book passages to Gemini. It asks the model to answer from those passages only. If the request fails or returns no text, the application uses its local evidence answer instead.
 
-The Gemini path was not live-tested because no API key was supplied. All reported answer and evaluation results use local evidence mode.
+The applicant has since configured a Gemini key locally and manually run the application in Gemini mode, reporting that it worked as expected. This was a manual smoke test. The committed 25-question evaluation was not rerun as a separate Gemini benchmark, so its 25/25 result must not be read as a Gemini accuracy score.
 
 ## API
 
@@ -192,7 +192,7 @@ The assessment PDF is not included in Git because NidusLab supplied it for this 
 
 ## What has not been verified
 
-- Gemini needs a valid API key and a live provider test.
+- Gemini was manually smoke-tested by the applicant, but its accuracy across the 25-question evaluation has not been measured.
 - Docker is configured but was not built or run in the available environment.
 - TF-IDF search is less capable of matching distant paraphrases than a neural embedding model.
 - Figure records are searchable descriptions, not image reproductions or pixel-level OCR.

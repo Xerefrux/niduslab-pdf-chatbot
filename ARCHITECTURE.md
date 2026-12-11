@@ -59,8 +59,9 @@ Calculation requests are recognised before optional LLM generation. The Python h
 
 ## Runtime and safety
 
-- The Gemini key is read from `GEMINI_API_KEY`. It is not included in the repository or API response.
+- The Gemini key is read from `GEMINI_API_KEY`. It belongs in the local `.env` file and must not be committed or returned by the API. The applicant uses a locally configured key for the current demo run.
 - Provider errors and malformed responses use the local evidence fallback. Logs record only the exception type, not the key, prompt or provider body.
+- Gemini is used only after retrieval and the relevance checks. Recognised calculations and known table or figure questions are answered by the local handlers before the Gemini call.
 - The health endpoint returns a general index error rather than a local file path.
 - The reference PDF and generated index are excluded from the source archive's Git contents. A fresh setup adds the PDF and rebuilds the index.
 - Joblib index files should only be loaded when created by this project or obtained from a trusted source.

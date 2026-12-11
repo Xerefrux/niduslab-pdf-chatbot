@@ -21,7 +21,7 @@ SEGMENTS = [
     ("figure", "Next is the loan decision tree. The applicant's income is above forty thousand, so the path follows the yes branch to the debt ratio question. A ratio of zero point five is above the tree's zero point four five threshold. That branch ends at Reject. The answer is generated from the saved description of Figure seven point one point one and cites physical PDF page thirty three."),
     ("calculation", "The third question asks for the predicted price of a seventy square metre house aged five years. The book's model is forty plus two point one times area, minus one point five times age, in thousands of dollars. Python evaluates forty plus one hundred forty seven minus seven point five, giving one hundred seventy nine point five thousand dollars. The final prediction is one hundred seventy nine thousand five hundred dollars."),
     ("abstain", "The chatbot must not answer from general knowledge. When asked for the current weather in Dhaka, the reference book has no answer. The system therefore says it does not know and returns an empty source list. A coverage check helps stop a weakly similar search result from being presented as evidence."),
-    ("architecture", "The retrieval index uses word and character TF IDF vectors with cosine similarity, stored as a local sparse matrix. The current index contains one hundred thirty three chunks and thirty one thousand three hundred twenty sparse features. For calculations, dedicated Python handlers evaluate the formulas. Gemini can optionally phrase answers using retrieved context only, but no API key was supplied for this run, so the evaluation uses local evidence mode. The project includes a twenty five question benchmark, five questions in each required category, and thirty one passing unit and API tests. The Gemini API path still needs a live key test, and TF IDF is not a neural sentence embedding model."),
+    ("architecture", "The retrieval index uses word and character TF IDF vectors with cosine similarity, stored as a local sparse matrix. The current index contains one hundred thirty three chunks and thirty one thousand three hundred twenty sparse features. For calculations, dedicated Python handlers evaluate the formulas. The application can use Gemini to phrase supported answers from retrieved book context. The applicant later configured a key and manually ran the app in Gemini mode. The twenty five question benchmark and thirty one unit and API tests were recorded separately; the twenty five question result is not a Gemini benchmark. TF IDF is a lexical retrieval method, not a neural sentence embedding model."),
 ]
 
 QUESTIONS = {
@@ -164,7 +164,7 @@ def build_architecture_slide() -> str:
         <div><strong>25 of 25 evaluation questions passed</strong><span>Five questions in each required assessment category</span></div>
         <div class="checks">31 unit and API tests passed<br>48 pages indexed</div>
       </div>
-      <p class="foot">Recorded in local evidence mode. Gemini integration is included but has not been live-tested because no API key was supplied. Retrieval uses TF-IDF, not a neural sentence-embedding model.</p>
+      <p class="foot">This packaged walkthrough was recorded in local evidence mode. The applicant later smoke-tested the application with Gemini configured, but the 25-question benchmark was not rerun with Gemini. Retrieval uses TF-IDF, not a neural sentence-embedding model.</p>
     </main>
     """
 
@@ -198,7 +198,7 @@ def build_validation_slide() -> str:
       <div class="note">The test questions cover text, tables, figures, calculations and questions outside the book. The report lists the expected answers, citations, development mistakes and remaining limits.</div>
       <div class="limits">
         <section><h2>What is included</h2><p>Python handlers for the selected calculations, a local TF-IDF index, source metadata, the FastAPI API and an optional Gemini adapter.</p></section>
-        <section><h2>What still needs a live check</h2><p>Gemini needs a valid API key. Docker was configured but not run. TF-IDF is lexical retrieval, not neural sentence embeddings.</p></section>
+        <section><h2>Remaining checks</h2><p>Gemini had a manual smoke test, but the full 25-question benchmark was not rerun with Gemini. Docker was configured but not run. TF-IDF is lexical retrieval, not neural sentence embeddings.</p></section>
       </div>
     </main>
     """

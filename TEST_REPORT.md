@@ -191,7 +191,7 @@ python scripts/run_evaluation.py
 - Pytest: 31 tests passed, including API validation, calculations, extraction, retrieval and index-integrity checks.
 - Assessment evaluation: 25 of 25 questions passed, five in each required category.
 - HTTP smoke test: `/health` returned ready and the loan-tree request returned Reject with Figure 7.1.1 on PDF page 33.
-- Gemini: the adapter is implemented but was not live-tested because no API key was supplied.
+- Gemini: after this report was first prepared, the applicant configured a key in the local `.env` file and manually ran the application in Gemini mode. The applicant reports that it returned answers as expected. This was a smoke test, not a full 25-question Gemini evaluation.
 - Docker: configuration is present but was not built or run.
 - Browser: the frontend bundle was exercised in Chromium at 1440x1000, 768x1024 and 390x844. The table preview remained inside its horizontal scroll region on phone width, the page itself did not overflow, and no browser console or page errors were reported. The demo is a narrated slide walkthrough made from 12 Chromium screenshots using live API response snapshots, not a continuous screen recording.
 
@@ -210,4 +210,4 @@ python scripts/run_evaluation.py
 - TF-IDF is sparse lexical retrieval, not neural sentence embeddings. It can miss paraphrases with little word overlap.
 - The figure records are saved descriptions, not pixel-level image understanding at question time.
 - The calculation handlers cover selected formulas from this book, not general symbolic mathematics.
-- The Gemini integration and Docker configuration need their own live tests before either is described as verified.
+- Gemini has had a manual local smoke test, but the 25-question benchmark was not rerun with Gemini enabled. No Gemini accuracy score is claimed. Docker configuration still needs a build and runtime test.
