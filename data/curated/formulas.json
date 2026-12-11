@@ -1,0 +1,99 @@
+[
+  {
+    "label": "Equation 2.2.1",
+    "page": 11,
+    "section": "2.2 Probability and Uncertainty",
+    "caption": "Bayes' theorem",
+    "expression": "P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis) / P(evidence)",
+    "meaning": "The posterior probability of a hypothesis after observing evidence is proportional to the likelihood times the prior, divided by the evidence probability.",
+    "search_terms": [
+      "Bayes theorem",
+      "posterior",
+      "prior",
+      "likelihood",
+      "evidence",
+      "probability"
+    ]
+  },
+  {
+    "label": "Equation 2.3.1",
+    "page": 13,
+    "section": "2.3 Optimisation",
+    "caption": "Gradient descent update",
+    "expression": "new weights = old weights − learning rate × gradient",
+    "meaning": "Each update moves the current weights opposite the objective gradient, scaled by the learning rate.",
+    "search_terms": [
+      "gradient descent",
+      "weight update",
+      "learning rate",
+      "gradient",
+      "optimisation"
+    ]
+  },
+  {
+    "label": "Equation 3.1.1",
+    "page": 15,
+    "section": "3.1 The Linear Model",
+    "caption": "Single-feature linear prediction",
+    "expression": "predicted value = intercept + weight × feature",
+    "meaning": "A linear model prediction is the intercept plus a learned coefficient multiplied by the feature value.",
+    "search_terms": [
+      "linear model",
+      "linear regression",
+      "intercept",
+      "weight",
+      "feature",
+      "prediction"
+    ]
+  },
+  {
+    "label": "Worked model 3.2",
+    "page": 16,
+    "section": "3.2 Fitting by Least Squares",
+    "caption": "House-price model using area and age",
+    "expression": "predicted price (thousands of dollars) = 40 + 2.1 × area in m² − 1.5 × age in years",
+    "meaning": "The fitted model has intercept 40, area coefficient 2.1 and age coefficient −1.5. The result is in thousands of dollars. The book example for 100 m² and 20 years is 40 + 210 − 30 = 220, meaning $220,000.",
+    "search_terms": [
+      "house price",
+      "house-price model",
+      "area",
+      "age",
+      "70 m2",
+      "5 years",
+      "2.1",
+      "1.5",
+      "179500"
+    ]
+  },
+  {
+    "label": "Equation 4.1.1",
+    "page": 20,
+    "section": "4.1 Logistic Regression",
+    "caption": "Sigmoid function",
+    "expression": "sigmoid(z) = 1 / (1 + e^(−z))",
+    "meaning": "The sigmoid maps a real-valued score to a probability strictly between zero and one; a score of zero maps to one half.",
+    "search_terms": [
+      "sigmoid",
+      "logistic function",
+      "probability",
+      "logistic regression"
+    ]
+  },
+  {
+    "label": "Table 5.3.2 metric formulas",
+    "page": 26,
+    "section": "5.3 Measuring Classification Performance",
+    "caption": "Classification metrics from the confusion matrix",
+    "expression": "Precision = TP/(TP+FP); Recall = TP/(TP+FN); Specificity = TN/(TN+FP); Accuracy = (TP+TN)/all; F1 = harmonic mean of precision and recall",
+    "meaning": "Use true positives, false positives, false negatives and true negatives in the formulas shown in Table 5.3.2.",
+    "search_terms": [
+      "precision",
+      "recall",
+      "specificity",
+      "accuracy",
+      "F1",
+      "confusion matrix",
+      "metric calculation"
+    ]
+  }
+]

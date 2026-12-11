@@ -1,0 +1,13 @@
+{
+  "title": "Machine Learning Essentials: Theory, Algorithms, and Practice",
+  "series": "Niduslab Learning Series",
+  "edition": "First Edition · 2026",
+  "pages": 48,
+  "chapters": 9,
+  "tables_expected": 15,
+  "figures_expected": 18,
+  "tables_curated": 15,
+  "figures_curated": 18,
+  "source_filename": "Machine_Learning_Essentials.pdf",
+  "only_source_policy": "All answer content must be grounded in this reference PDF. The assessment-task PDF is not part of the chatbot knowledge corpus."
+}

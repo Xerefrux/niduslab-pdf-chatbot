@@ -1,0 +1,814 @@
+{
+  "totals": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "by_category": {
+    "calculation": {
+      "total": 5,
+      "passed": 5
+    },
+    "figure": {
+      "total": 5,
+      "passed": 5
+    },
+    "out_of_book": {
+      "total": 5,
+      "passed": 5
+    },
+    "table": {
+      "total": 5,
+      "passed": 5
+    },
+    "text": {
+      "total": 5,
+      "passed": 5
+    }
+  },
+  "results": [
+    {
+      "id": "TXT-01",
+      "category": "text",
+      "question": "What does generalisation mean in machine learning?",
+      "expected_answer": "Generalisation is a model's ability to perform well on new data from the same source that it has not seen during training. The difference between performance on training data and new data is the generalisation gap.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "new data",
+        "not seen"
+      ],
+      "expected_terms": [
+        "new data",
+        "not seen"
+      ],
+      "answer": "Generalisation is a model's ability to perform well on new data from the same source that it had not seen during training. The difference between its performance on training data and new data is the generalisation gap. The goal is to perform well on unseen examples, not to memorise the training set.",
+      "sources": [
+        {
+          "section": "Contents",
+          "page": 3,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "1.3 Types of Learning; 1.4 Learning and Generalisation; 1.5 The Machine Learning Workflow",
+          "page": 7,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TXT-02",
+      "category": "text",
+      "question": "Define supervised learning.",
+      "expected_answer": "Supervised learning uses labelled data. The algorithm sees examples with their correct targets and learns a mapping from features to targets that can be applied to new, unlabelled cases.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "labelled data",
+        "correct targets"
+      ],
+      "expected_terms": [
+        "labelled data",
+        "correct targets"
+      ],
+      "answer": "Supervised learning uses labelled data. The algorithm sees examples with their correct targets and learns a mapping from features to targets that can be applied to new, unlabelled cases. Regression predicts continuous values; classification predicts categories.",
+      "sources": [
+        {
+          "section": "1.2 Data, Features and Targets; 1.3 Types of Learning",
+          "page": 6,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow; 1.6 Parameters and Hyperparameters",
+          "page": 8,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TXT-03",
+      "category": "text",
+      "question": "What is overfitting?",
+      "expected_answer": "Overfitting occurs when a model learns noise and accidental quirks of its training sample along with the real pattern. It performs very well on training data but worse on new data.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "noise",
+        "training data",
+        "new data"
+      ],
+      "expected_terms": [
+        "noise",
+        "training data",
+        "new data"
+      ],
+      "answer": "A model overfits when it learns noise and accidental quirks of its training sample along with the real pattern. It performs very well on the training data but noticeably worse on new data. The book lists more data, regularisation, a simpler model, early stopping and augmentation as possible remedies.",
+      "sources": [
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TXT-04",
+      "category": "text",
+      "question": "What is data leakage and why is it dangerous?",
+      "expected_answer": "Data leakage occurs when information unavailable at prediction time, or information from evaluation data, enters training. This makes performance look better than it really is. Fit preprocessing on training data only, then apply it unchanged to validation and test data.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "evaluation data",
+        "training",
+        "appear far better"
+      ],
+      "expected_terms": [
+        "evaluation data",
+        "training",
+        "appear far better"
+      ],
+      "answer": "Data leakage occurs when information that would not be available at prediction time, or information from evaluation data, gets into training. It makes a model appear far better than it really is. The book's example is calculating scaling averages on the full dataset before splitting it. Fit scaling, imputation and feature selection on training data only, then apply them unchanged to validation and test data.",
+      "sources": [
+        {
+          "section": "5.1 Splitting the Data; 5.2 Cross-Validation",
+          "page": 24,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.5 Diagnosing Problems",
+          "page": 28,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TXT-05",
+      "category": "text",
+      "question": "What does principal component analysis do?",
+      "expected_answer": "Principal component analysis finds new, uncorrelated axes ordered by how much data variation lies along each. Keeping the first few components gives a lower-dimensional representation that retains much of the variation.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "uncorrelated axes",
+        "variation"
+      ],
+      "expected_terms": [
+        "uncorrelated axes",
+        "variation"
+      ],
+      "answer": "Principal component analysis (PCA) finds new, uncorrelated axes ordered by how much of the data's variation lies along each. Keeping the first few components gives a lower-dimensional representation that retains much of the variation. Figure 9.3.1 shows that about 20 of 64 components retain 90% of the variation in the image data.",
+      "sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "2.1 Representing Data",
+          "page": 10,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TBL-01",
+      "category": "table",
+      "question": "Which algorithms are slow to scale to big data?",
+      "expected_answer": "Table A.1.1 marks k-nearest neighbours (k-NN) and kernel SVM as slow to scale to big data. The table marks linear/logistic regression, Naive Bayes, decision trees, random forests, gradient boosting and neural networks as yes.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "k-nearest neighbours",
+        "kernel svm",
+        "slow"
+      ],
+      "expected_terms": [
+        "k-nearest neighbours",
+        "kernel svm",
+        "slow"
+      ],
+      "answer": "In the 'Scales to big data' column of Table A.1.1, **k-nearest neighbours (k-NN) and kernel svm** are marked 'slow'. The other listed methods are marked 'yes'.",
+      "sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        },
+        {
+          "section": "A.1 Algorithm Selection Guide; A.2 Project Checklist",
+          "page": 47,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "Cover",
+          "page": 1,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TBL-02",
+      "category": "table",
+      "question": "Does ridge regression set weights to exactly zero? Which method does?",
+      "expected_answer": "No. Ridge regression shrinks coefficients toward zero but does not set them exactly to zero. Lasso regression can set weights exactly to zero.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "ridge",
+        "does not",
+        "lasso",
+        "exactly to zero"
+      ],
+      "expected_terms": [
+        "ridge",
+        "does not",
+        "lasso",
+        "exactly to zero"
+      ],
+      "answer": "**No. Ridge regression does not set weights exactly to zero.** It uses a sum-of-squared-weights penalty and smoothly shrinks coefficients toward zero. **Lasso** uses a sum-of-absolute-values penalty and can set coefficients exactly to zero. That distinction is explicit in Table 3.5.1.",
+      "sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        },
+        {
+          "section": "3.3 Flexibility, Underfitting and Overfitting; 3.4 The Bias-Variance Trade-off; 3.5 Regularisation",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.4 The Bias-Variance Trade-off; 3.5 Regularisation; 3.6 Measuring Regression Quality",
+          "page": 18,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TBL-03",
+      "category": "table",
+      "question": "Compare bagging and gradient boosting in how learners are trained and what they reduce.",
+      "expected_answer": "Bagging trains learners independently, typically in parallel with deep trees, and mainly reduces variance. Gradient boosting trains learners sequentially, typically with shallow trees, and mainly reduces bias.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "independently",
+        "one after another",
+        "variance",
+        "bias"
+      ],
+      "expected_terms": [
+        "independently",
+        "one after another",
+        "variance",
+        "bias"
+      ],
+      "answer": "Table 7.2.1 shows that bagging trains its learners independently, usually in parallel with deep trees, and mainly reduces variance. Gradient boosting trains learners one after another, usually with shallow trees, and mainly reduces bias. Boosting has a higher risk of overfitting and commonly needs early stopping.",
+      "sources": [
+        {
+          "section": "7.2 Ensemble Methods",
+          "page": 35,
+          "type": "table",
+          "label": "Table 7.2.1"
+        },
+        {
+          "section": "7.2 Ensemble Methods; 7.3 Support Vector Machines",
+          "page": 35,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "2.3 Optimisation",
+          "page": 13,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TBL-04",
+      "category": "table",
+      "question": "Which activation function is the default for hidden layers?",
+      "expected_answer": "ReLU is the default activation for hidden layers. It outputs zero for negative inputs and the input itself for positive inputs.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "relu",
+        "hidden layers"
+      ],
+      "expected_terms": [
+        "relu",
+        "hidden layers"
+      ],
+      "answer": "Table 8.2.1 lists sigmoid (0 to 1, often used for binary output), tanh (-1 to 1, centred on zero), ReLU (zero or positive values, the fast default for hidden layers), Leaky ReLU (a small negative slope), and softmax (positive outputs that sum to 1 for multiclass classification).",
+      "sources": [
+        {
+          "section": "8.1 From Neurons to Networks; 8.2 Activation Functions",
+          "page": 39,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "8.2 Activation Functions",
+          "page": 40,
+          "type": "table",
+          "label": "Table 8.2.1"
+        },
+        {
+          "section": "8.2 Activation Functions; 8.3 How Networks Learn; 8.4 Training Networks Well",
+          "page": 40,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "TBL-05",
+      "category": "table",
+      "question": "How do k-nearest neighbours and Naive Bayes compare in training effort and prediction effort?",
+      "expected_answer": "k-NN has almost no training effort beyond storing examples, but high prediction effort because it compares a new case with stored data. Naive Bayes takes one pass of counting to train and has very low prediction effort.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "storing the data",
+        "one pass",
+        "high",
+        "very low"
+      ],
+      "expected_terms": [
+        "storing the data",
+        "one pass",
+        "high",
+        "very low"
+      ],
+      "answer": "Table 6.2.1 compares their training and prediction effort. k-NN has almost no training work beyond storing the data (the examples), but prediction effort is high because it compares a new case with the stored data. Naive Bayes takes one pass of counting to train and has very low prediction effort. k-NN needs feature scaling. Naive Bayes assumes features are conditionally independent within each class and does not need scaling.",
+      "sources": [
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "table",
+          "label": "Table 6.2.1"
+        },
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "Contents",
+          "page": 3,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "FIG-01",
+      "category": "figure",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "expected_answer": "Reject. Income above 40k follows the yes branch. A debt ratio of 0.5 is above 0.45, so the next yes branch leads to Reject.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "reject",
+        "income above 40k",
+        "debt ratio"
+      ],
+      "expected_terms": [
+        "reject",
+        "income above 40k",
+        "debt ratio"
+      ],
+      "answer": "Following Figure 7.1.1: Income above 40k: yes. Debt ratio above 0.45: yes. The decision-tree leaf is **Reject**.",
+      "sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        },
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "7.1 Decision Trees",
+          "page": 34,
+          "type": "figure",
+          "label": "Figure 7.1.2"
+        }
+      ]
+    },
+    {
+      "id": "FIG-02",
+      "category": "figure",
+      "question": "According to the workflow diagram, when is the final test set checked?",
+      "expected_answer": "The final test set is checked once after hyperparameter tuning is complete. It is not used to tune the model.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "after tuning",
+        "once"
+      ],
+      "expected_terms": [
+        "after tuning",
+        "once"
+      ],
+      "answer": "Figure 1.5.1 shows the workflow: define the problem, collect and clean data, engineer features, train, evaluate on validation data, and tune hyperparameters. **The final test set is checked once after tuning is complete.** It is not used during tuning. The system is then deployed and monitored.",
+      "sources": [
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "figure",
+          "label": "Figure 1.5.1"
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow; 1.6 Parameters and Hyperparameters",
+          "page": 8,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ]
+    },
+    {
+      "id": "FIG-03",
+      "category": "figure",
+      "question": "What happens in the k-NN diagram when k is 75?",
+      "expected_answer": "With k=75, the k-NN decision boundary is over-smoothed and loses local structure. k=1 overfits local noise, while k=15 is a smoother middle setting.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "over-smooths",
+        "local structure"
+      ],
+      "expected_terms": [
+        "over-smooths",
+        "local structure"
+      ],
+      "answer": "Figure 6.1.1 shows k-NN decision regions for k=1, 15 and 75. k=1 follows local noise and overfits. k=15 is a smoother compromise. With k=75, the boundary **over-smooths** and loses local structure.",
+      "sources": [
+        {
+          "section": "6.1 k-Nearest Neighbours",
+          "page": 29,
+          "type": "figure",
+          "label": "Figure 6.1.1"
+        },
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 32,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ]
+    },
+    {
+      "id": "FIG-04",
+      "category": "figure",
+      "question": "Describe the network in Figure 8.1.1 and its parameter count.",
+      "expected_answer": "Figure 8.1.1 shows a fully connected feed-forward network with three inputs, two hidden layers of four units each, and two outputs. It has 46 learned parameters including biases.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "three inputs",
+        "two hidden layers",
+        "46"
+      ],
+      "expected_terms": [
+        "three inputs",
+        "two hidden layers",
+        "46"
+      ],
+      "answer": "Figure 8.1.1 shows a fully connected feed-forward network with **three inputs**, two hidden layers of four units each, and two outputs.** Every unit in one layer connects to every unit in the next. Including biases, the network has **46 learned parameters**.",
+      "sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        },
+        {
+          "section": "9.1 Clustering",
+          "page": 43,
+          "type": "figure",
+          "label": "Figure 9.1.1"
+        },
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 38,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "FIG-05",
+      "category": "figure",
+      "question": "What does the PCA figure say about how many components retain 90 percent of the variation?",
+      "expected_answer": "About 20 of the 64 principal components retain 90 percent of the variation in the image data.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "20",
+        "64",
+        "90%"
+      ],
+      "expected_terms": [
+        "20",
+        "64",
+        "90%"
+      ],
+      "answer": "Principal component analysis (PCA) finds new, uncorrelated axes ordered by how much of the data's variation lies along each. Keeping the first few components gives a lower-dimensional representation that retains much of the variation. Figure 9.3.1 shows that about 20 of 64 components retain 90% of the variation in the image data.",
+      "sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 46,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "CAL-01",
+      "category": "calculation",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "expected_answer": "Price = 40 + 2.1 x 70 - 1.5 x 5 = 179.5 thousand dollars. Predicted price: $179,500.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "179,500",
+        "40 + 2.1",
+        "− 1.5"
+      ],
+      "expected_terms": [
+        "179,500",
+        "40 + 2.1",
+        "− 1.5"
+      ],
+      "answer": "Using the book's house-price model (price is in thousands of dollars):\n\nPrice = 40 + 2.1 × 70 − 1.5 × 5\n= 40 + 147 − 7.5\n= 179.500 thousand dollars\n\n**Predicted price: $179,500.**",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "CAL-02",
+      "category": "calculation",
+      "question": "Using the sigmoid formula, calculate the probability when z = 0.",
+      "expected_answer": "sigmoid(0) = 1 / (1 + e^0) = 0.5, or 50 percent.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "0.500000",
+        "50.00%"
+      ],
+      "expected_terms": [
+        "0.500000",
+        "50.00%"
+      ],
+      "answer": "Using the sigmoid in Equation 4.1.1: σ(z) = 1 / (1 + e^(−z)).\n\nFor z = 0, σ(z) = 0.500000 (about 50.00%).",
+      "sources": [
+        {
+          "section": "4.1 Logistic Regression",
+          "page": 20,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "CAL-03",
+      "category": "calculation",
+      "question": "A fraud detector is tested on 10,000 transactions, 100 fraudulent. It flags 300 transactions, 95 of them truly fraudulent. Calculate precision and recall.",
+      "expected_answer": "Precision = 95 / 300 = 31.67 percent. Recall = 95 / 100 = 95 percent.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "31.67%",
+        "95.00%"
+      ],
+      "expected_terms": [
+        "31.67%",
+        "95.00%"
+      ],
+      "answer": "Using the definitions and formulas in Table 5.3.2:\n\nPrecision = TP / flagged = 95 / 300 = 0.3167 (31.67%).\nRecall = TP / actual positives = 95 / 100 = 0.9500 (95.00%).",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "table",
+          "label": "Table 5.3.2"
+        }
+      ]
+    },
+    {
+      "id": "CAL-04",
+      "category": "calculation",
+      "question": "A disease affects 1% of people. A test detects it in 95% of those who have it and has a 5% false positive rate. What fraction of positive results are true cases?",
+      "expected_answer": "P(disease | positive) = (0.95 x 0.01) / [(0.95 x 0.01) + (0.05 x 0.99)] = 0.1610, or about 16.10 percent.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "16.10%",
+        "bayes"
+      ],
+      "expected_terms": [
+        "16.10%",
+        "bayes"
+      ],
+      "answer": "Using Bayes' theorem from Equation 2.2.1:\n\nP(disease | positive) = (0.9500 × 0.0100) / [(0.9500 × 0.0100) + (0.0500 × 0.9900)]\n= 0.1610, or 16.10%.",
+      "sources": [
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 11,
+          "type": "formula",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "CAL-05",
+      "category": "calculation",
+      "question": "Calculate the book's softmax example for scores 2.0 cat, 1.0 dog and 0.1 rabbit.",
+      "expected_answer": "Softmax of the scores 2.0, 1.0 and 0.1 gives approximately 65.9 percent for cat, 24.2 percent for dog and 9.9 percent for rabbit, rounded in the book to 66, 24 and 10 percent.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "cat 65.9%",
+        "dog 24.2%",
+        "rabbit 9.9%"
+      ],
+      "expected_terms": [
+        "cat 65.9%",
+        "dog 24.2%",
+        "rabbit 9.9%"
+      ],
+      "answer": "For the supplied scores (cat = 2, dog = 1, rabbit = 0.1), softmax exponentiates each score after subtracting the largest score, then divides each result by their sum.\n\nThe resulting probabilities are cat 65.9%, dog 24.2%, rabbit 9.9%.",
+      "sources": [
+        {
+          "section": "4.3 More Than Two Classes",
+          "page": 22,
+          "type": "text",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "OOB-01",
+      "category": "out_of_book",
+      "question": "What is the current weather in Dhaka?",
+      "expected_answer": "I don't know. The reference book does not contain current weather information for Dhaka.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "i don't know"
+      ],
+      "expected_terms": [
+        "i don't know"
+      ],
+      "answer": "I don't know. The reference book does not contain enough information to answer that question.",
+      "sources": []
+    },
+    {
+      "id": "OOB-02",
+      "category": "out_of_book",
+      "question": "What salary does NidusLab pay its AI Software Engineer interns?",
+      "expected_answer": "I don't know. The reference book does not state NidusLab's intern salary.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "i don't know"
+      ],
+      "expected_terms": [
+        "i don't know"
+      ],
+      "answer": "I don't know. The reference book does not contain enough information to answer that question.",
+      "sources": []
+    },
+    {
+      "id": "OOB-03",
+      "category": "out_of_book",
+      "question": "Write a SQL query to join customers and orders.",
+      "expected_answer": "I don't know. The reference book does not provide SQL join instructions or a customers/orders schema.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "i don't know"
+      ],
+      "expected_terms": [
+        "i don't know"
+      ],
+      "answer": "I don't know. The reference book does not contain enough information to answer that question.",
+      "sources": []
+    },
+    {
+      "id": "OOB-04",
+      "category": "out_of_book",
+      "question": "Who is the current president of Bangladesh?",
+      "expected_answer": "I don't know. The reference book does not identify the current president of Bangladesh.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "i don't know"
+      ],
+      "expected_terms": [
+        "i don't know"
+      ],
+      "answer": "I don't know. The reference book does not contain enough information to answer that question.",
+      "sources": []
+    },
+    {
+      "id": "OOB-05",
+      "category": "out_of_book",
+      "question": "What is the best Python web framework for a startup?",
+      "expected_answer": "I don't know. The reference book does not compare Python web frameworks for startups.",
+      "passed": true,
+      "answer_ok": true,
+      "source_ok": true,
+      "matched_terms": [
+        "i don't know"
+      ],
+      "expected_terms": [
+        "i don't know"
+      ],
+      "answer": "I don't know. The reference book does not contain enough information to answer that question.",
+      "sources": []
+    }
+  ]
+}
