@@ -9,4 +9,3 @@ __pycache__/
 data/reference/*.pdf
 data/index/*
 !data/index/.gitkeep
-demo/*.mp4

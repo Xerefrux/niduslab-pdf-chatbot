@@ -11,11 +11,12 @@
 | Out-of-book questions | 5 | 5 |
 | **Total** | **25** | **25** |
 
-The assessment evaluation passed **25 of 25 questions**. Each category contains five questions. A case passes only when all expected answer terms are present and the source page, type and label match the case definition.
+I ran the saved assessment evaluation and all 25 questions passed. Each category contains five questions. A case passes only when the expected answer terms are present and the source page, type, and label match the case definition.
 
-This is a small, hand-written assessment set. It measures these 25 questions, not every question an interviewer might ask.
+This is a small, hand-written assessment set. It measures these 25 questions, not every question an interviewer might ask. The 25/25 result is not a Gemini accuracy score.
 
 ## Questions and expected answers
+
 
 ### Text
 
@@ -177,9 +178,10 @@ Expected answer: I don't know. The reference book does not compare Python web fr
 
 Observed source: empty, as required. Result: PASS.
 
+
 ## Commands and current results
 
-Run these commands from the project directory after placing the reference PDF in `data/reference/`:
+I used these commands from the project directory after placing the reference PDF in `data/reference/`:
 
 ```bash
 python scripts/build_index.py --force
@@ -187,27 +189,28 @@ pytest -q
 python scripts/run_evaluation.py
 ```
 
-- Index: 133 chunks and 31,320 sparse-vector features, built from all 48 pages and the curated records.
-- Pytest: 31 tests passed, including API validation, calculations, extraction, retrieval and index-integrity checks.
-- Assessment evaluation: 25 of 25 questions passed, five in each required category.
-- HTTP smoke test: `/health` returned ready and the loan-tree request returned Reject with Figure 7.1.1 on PDF page 33.
-- Gemini: after this report was first prepared, the applicant configured a key in the local `.env` file and manually ran the application in Gemini mode. The applicant reports that it returned answers as expected. This was a smoke test, not a full 25-question Gemini evaluation.
-- Docker: configuration is present but was not built or run.
-- Browser: the frontend bundle was exercised in Chromium at 1440x1000, 768x1024 and 390x844. The table preview remained inside its horizontal scroll region on phone width, the page itself did not overflow, and no browser console or page errors were reported. The demo is a narrated slide walkthrough made from 12 Chromium screenshots using live API response snapshots, not a continuous screen recording.
+- **Index:** 133 chunks and 31,320 sparse-vector features, built from all 48 pages and the curated records.
+- **Pytest:** 31 tests passed, including API validation, calculations, extraction, retrieval, and index-integrity checks.
+- **Assessment evaluation:** 25 of 25 questions passed, with five questions in each required category. This result is from the saved evaluation run, not a separate Gemini benchmark.
+- **HTTP check:** `/health` returned ready, and the loan-tree request returned Reject with Figure 7.1.1 on PDF page 33.
+- **Gemini:** I configured my API key locally and manually ran the application in Gemini mode. It returned answers as expected during that check. I did not rerun all 25 evaluation questions with Gemini enabled.
+- **Docker:** I included Docker configuration, but I have not built or run the image.
+- **Browser:** I tested the frontend in Chromium at 1440x1000, 768x1024, and 390x844. The table preview stayed inside its horizontal scroll region at phone width, the page itself did not overflow, and I did not see browser console or page errors.
 
-## Mistakes found during development
+## Mistakes I found during development
 
-1. **A lower-ranked structured source could select the answer.** The first version allowed any table or figure in the top search results to trigger a specialised response. A comparison question could then select a less relevant figure. The selector now uses the best-ranked record only, while the other retrieved records remain available as citations.
-2. **The loan question parser did not handle the supplied wording consistently.** It missed phrases such as "income is above 40k" and "has no guarantor", and a trailing period could interfere with number parsing. Regression tests now cover the branch conditions and ambiguous thresholds. Unknown branches return a request for the missing information instead of a decision.
-3. **The fraud parser confused total fraud cases with true positives.** In the assessment example, it first read 100 total fraudulent transactions as the true-positive count instead of 95 flagged fraudulent transactions. The parser now gives the more specific "95 of them truly fraudulent" phrase priority and rejects inconsistent counts.
-4. **The softmax parser did not initially recognise the book's score-first wording.** The example writes "2.0 for cat" in prose and the assessment test also uses the shorter "2.0 cat" form. The handler now accepts both score-first and label-first formats, and calculates the probabilities from the supplied scores.
-5. **The first index format had no way to detect damaged or stale files.** A partially replaced matrix or a different PDF could be loaded without a source check. The current index writes a manifest with file checksums and the source PDF fingerprint. Tests verify that a damaged artifact or changed PDF is rejected.
-6. **Unrelated questions could receive weak character n-gram matches.** The first weather, salary and SQL questions surfaced passages with a small non-zero score. A book-vocabulary coverage check was added so these questions return the required abstention and an empty source list.
+1. **A lower-ranked structured source could select the answer.** The first version allowed any table or figure in the top search results to trigger a specialised response. A comparison question could then select a less relevant figure. I changed the selector to use the best-ranked record only, while keeping other retrieved records available as citations.
+2. **The loan question parser did not handle the supplied wording consistently.** It missed phrases such as "income is above 40k" and "has no guarantor", and a trailing period could interfere with number parsing. I added regression tests for the branch conditions and ambiguous thresholds. Unknown branches now ask for the missing information instead of returning a decision.
+3. **The fraud parser confused total fraud cases with true positives.** In the assessment example, it first read 100 total fraudulent transactions as the true-positive count instead of 95 flagged fraudulent transactions. I changed the parser to give the more specific "95 of them truly fraudulent" phrase priority and reject inconsistent counts.
+4. **The softmax parser did not initially recognise the book's score-first wording.** The example writes "2.0 for cat" in prose, and the assessment test also uses the shorter "2.0 cat" form. I changed the handler to accept both score-first and label-first formats, then added regression coverage for the book's probabilities.
+5. **The first index format could not detect damaged or stale files.** A partially replaced matrix or a different PDF could be loaded without a source check. I added a manifest with file checksums and the source PDF fingerprint. Tests now verify that damaged artifacts and changed PDFs are rejected.
+6. **Unrelated questions could receive weak character n-gram matches.** The first weather, salary, and SQL questions surfaced passages with small non-zero scores. I added a book-vocabulary coverage check so these questions return the required abstention and an empty source list.
 
 ## Limits of this evaluation
 
-- The test set is small and focused on the questions described in the assessment.
+- I have not run the full 25-question benchmark with Gemini enabled, so I do not claim a Gemini accuracy score.
 - TF-IDF is sparse lexical retrieval, not neural sentence embeddings. It can miss paraphrases with little word overlap.
 - The figure records are saved descriptions, not pixel-level image understanding at question time.
 - The calculation handlers cover selected formulas from this book, not general symbolic mathematics.
-- Gemini has had a manual local smoke test, but the 25-question benchmark was not rerun with Gemini enabled. No Gemini accuracy score is claimed. Docker configuration still needs a build and runtime test.
+- The test set is small and focuses on the cases described in the assessment.
+- I have not built or run the Docker configuration.

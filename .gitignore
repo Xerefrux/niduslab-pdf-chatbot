@@ -10,6 +10,3 @@ data/reference/*.pdf
 # Rebuildable local search artifacts.
 data/index/*
 !data/index/.gitkeep
-
-# Upload the demo video separately; keep generated media out of Git.
-demo/*.mp4

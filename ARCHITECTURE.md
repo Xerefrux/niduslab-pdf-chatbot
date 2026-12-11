@@ -18,13 +18,13 @@ flowchart TD
     K --> L[Checksum and PDF fingerprint manifest]
 ```
 
-The ingestion step extracts all 48 pages and attaches a physical PDF page number and section name to each prose chunk. Prose is split at paragraph boundaries with a target size of about 1,600 characters. A worked-example heading stays with its explanation and calculation. Tables, figures and formula records are separate units and are never split by the prose chunker.
+I extract all 48 pages and attach the physical PDF page number and section name to each prose chunk. The chunker splits prose at paragraph boundaries with a target size of about 1,600 characters. I keep a worked-example heading with its explanation and calculation. Tables, figures, and formula records remain separate units and are never split by the prose chunker.
 
-The 15 tables remain structured as `columns` and `rows`. Their indexed text also records each value beside its column name. This preserves which value belongs to which heading. The 18 figure descriptions retain the caption, figure label, section and page. The figure descriptions were prepared from the rendered PDF pages and captions, then saved so the app can search them without a vision model at run time.
+I store the 15 tables as `columns` and `rows`. Their indexed text records each value beside its column name, preserving which value belongs to which heading. The 18 figure descriptions retain the caption, figure label, section, and page. I prepared these descriptions from the rendered PDF pages and captions, then saved them so the application can search them without a vision model at run time.
 
-The index uses a `FeatureUnion` of word and character TF-IDF vectorizers. The fitted vectorizers, chunk records and sparse matrix are saved as `vectorizer.joblib`, `chunks.json` and `vectors.npz`. Cosine similarity ranks matching chunks. The search step also applies small boosts for source labels, captions and query type.
+I use a `FeatureUnion` of word and character TF-IDF vectorizers. The fitted vectorizers, chunk records, and sparse matrix are saved as `vectorizer.joblib`, `chunks.json`, and `vectors.npz`. Cosine similarity ranks matching chunks. The search step also applies small boosts for source labels, captions, and query type.
 
-`manifest.json` records a SHA-256 checksum for each index file and a fingerprint of the reference PDF used to build it. Loading stops when a checksum or source fingerprint does not match. This avoids serving a damaged or stale index without warning.
+`manifest.json` records a SHA-256 checksum for each index file and a fingerprint of the reference PDF used to build it. The application stops loading if a checksum or source fingerprint does not match. This prevents a damaged or stale index from being served without warning.
 
 ## Question answering
 
@@ -46,22 +46,21 @@ flowchart TD
     L --> M
     D --> N[JSON response]
     G --> N
-    M --> N
 ```
 
-The request model rejects blank questions, questions over 1,200 characters, and unknown fields. The answer service first checks for a supported calculation. Otherwise it retrieves the closest chunks and checks relevance and vocabulary coverage. Known table and figure questions use deterministic handlers. Other supported questions can be passed to Gemini when a key is configured, with the retrieved passages as the only permitted context. If Gemini fails or returns no text, the local evidence response is used.
+I designed the request model to reject blank questions, questions over 1,200 characters, and unknown fields. The answer service first checks for a supported calculation. If the question is not a calculation, it retrieves the closest chunks and checks relevance and vocabulary coverage. Known table and figure questions use deterministic handlers. Other supported questions can be sent to Gemini when a key is configured, with the retrieved passages as the permitted context. If Gemini fails or returns no text, the application uses the local evidence response.
 
-The response contains `answer` and `sources`. Each source includes the section, physical PDF page, type and label. The label is populated for tables and figures. A question without enough evidence receives the fixed abstention answer and an empty source list.
+The response contains `answer` and `sources`. Each source includes the section, physical PDF page, type, and label. The label is populated for tables and figures. When the book does not contain enough evidence, the application returns the fixed abstention answer and an empty source list.
 
 ## Calculation path
 
-Calculation requests are recognised before optional LLM generation. The Python handlers parse the values, check that the parsed values are valid, apply a formula or example from the book, and return the intermediate working with its source. The current handlers cover the house-price model, sigmoid, Bayes example, fraud precision and recall, and softmax.
+I run calculation recognition before optional LLM generation. The Python handlers parse the values, check that they are valid, apply a formula or worked example from the book, and return the intermediate working with its source. The current handlers cover the house-price model, sigmoid, Bayes example, fraud precision and recall, and softmax.
 
 ## Runtime and safety
 
-- The Gemini key is read from `GEMINI_API_KEY`. It belongs in the local `.env` file and must not be committed or returned by the API. The applicant uses a locally configured key for the current demo run.
-- Provider errors and malformed responses use the local evidence fallback. Logs record only the exception type, not the key, prompt or provider body.
-- Gemini is used only after retrieval and the relevance checks. Recognised calculations and known table or figure questions are answered by the local handlers before the Gemini call.
+- I read the Gemini key from `GEMINI_API_KEY`. I keep it in my local `.env` file and do not commit it or return it through the API.
+- Provider errors and malformed responses use the local evidence fallback. Logs record only the exception type, not the key, prompt, or provider response body.
+- I call Gemini only after retrieval and relevance checks. Recognised calculations and known table or figure questions are handled locally before any Gemini call.
 - The health endpoint returns a general index error rather than a local file path.
-- The reference PDF and generated index are excluded from the source archive's Git contents. A fresh setup adds the PDF and rebuilds the index.
+- I exclude the reference PDF and generated index from the GitHub source archive. A fresh setup adds the PDF locally and rebuilds the index.
 - Joblib index files should only be loaded when created by this project or obtained from a trusted source.

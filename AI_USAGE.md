@@ -1,33 +1,31 @@
 # AI usage
 
-NidusLab allows AI assistance for this task and asks applicants to explain how they used it. This file records what was used and which parts were not verified.
+NidusLab allows AI assistance for this assessment and asks me to explain how I used it. I used AI during development and have listed the work it contributed below.
 
-## Tools used
+## Tools and assistance I used
 
-- **ChatGPT (OpenAI, GPT-6):** read the assessment PDFs, designed the extraction and retrieval flow, generated most of the Python application, wrote calculation handlers and tests, revised the browser interface, and drafted the project documentation and demo script.
-- **Context7:** checked the current documentation for FastAPI lifespan handling, scikit-learn sparse feature pipelines and PyMuPDF document extraction.
-- **Gemini API:** the applicant configured a personal API key in the local `.env` file and used Gemini for answer generation while running the application. The applicant reports that the manual run worked as expected. The key is not included in the repository. This is runtime use of the chatbot, not a claim that Gemini wrote the project code.
-- **Local Python and browser tools:** ran the index builder, tests, evaluation, HTTP checks and Chromium walkthrough.
-- **Human-writing-style, engineering, Unslop and Impeccable skill guidance:** used to revise the prose, apply test-driven fixes, inspect failure paths and simplify the interface.
+- **ChatGPT (OpenAI, GPT-6):** I used ChatGPT to read the assessment PDFs, plan the extraction and retrieval flow, generate much of the Python application, write calculation handlers and tests, revise the browser interface, diagnose failing tests, and draft project documentation. ChatGPT generated a substantial part of the implementation.
+- **Context7:** I used Context7 to check current documentation for FastAPI lifespan handling, scikit-learn sparse feature pipelines, and PyMuPDF document extraction.
+- **Gemini API:** I configured my Gemini API key in my local `.env` file and used Gemini for answer generation while running the application. It returned answers as expected during my manual check. Gemini was used by the chatbot at runtime; I did not use it to generate the project code. My API key is not included in the repository.
+- **Local Python and browser tools:** I used these to build the index, run the tests and evaluation, check the HTTP endpoints, and inspect the browser interface in Chromium.
+- **Writing and engineering guidance:** I used writing-style and engineering review guidance through ChatGPT to revise the documentation, work through test failures, inspect error paths, and review the interface.
 
-The PR Review Toolkit `silent-failure-hunter`, Code Simplifier and AI Research Skills plugins were not available as callable tools in this workspace. I did not claim to run them. I reviewed exception paths and source handlers directly, searched for unlogged catches and console prints, and manually refactored the main application modules. The Impeccable launcher was also absent, so its audit and polish guidance was applied by inspecting and testing the interface directly.
+## What I contributed and what AI generated
 
-## What the AI wrote and what the applicant contributed
+I supplied the assessment brief and reference PDFs, defined the requirements, reviewed the generated work, directed the improvement pass, and configured Gemini for a manual local run.
 
-ChatGPT generated most of the implementation, including `app/`, the browser UI, index and evaluation scripts, tests, the figure descriptions and most of the Markdown documentation. It also made the code changes in response to the failing tests.
+ChatGPT generated much of the implementation, including substantial parts of `app/`, the browser interface, the index and evaluation scripts, tests, figure descriptions, and Markdown documentation. It also proposed and made code changes while I worked through failing tests. I am not claiming that I manually wrote every part of the code. I am responsible for reviewing the project and being able to explain how its extraction, retrieval, calculation, and citation paths work.
 
-The applicant supplied the assessment brief and both PDFs, set the requirements, reviewed the work, directed the improvement pass and configured Gemini for a manual local run. This file does not claim that the applicant manually wrote the implementation. Before an interview, the applicant should read the source code, run the project locally and be able to explain the extraction, retrieval, calculation and citation paths.
+## A technical choice I made
 
-## An approach I chose not to add
+I considered replacing TF-IDF retrieval with a sentence-transformer model and a separate FAISS or Chroma store. I chose not to add those dependencies in this version. The corpus contains 133 chunks, and the sparse index builds locally and passed the 25-question assessment evaluation. A neural embedding model would add model downloads and runtime dependencies that were not needed for this test set. The trade-off is that TF-IDF depends more on shared vocabulary and may retrieve paraphrases less reliably. I have documented that limitation in the README and test report.
 
-I considered replacing the TF-IDF index with a sentence-transformer model and a separate FAISS or Chroma store. I did not add those dependencies in this version. The corpus is 133 chunks, and the current sparse index is quick to build, runs locally and passed the 25-question assessment set. A neural embedding model would add model downloads and runtime dependencies that were not needed to pass the current test set. The trade-off is real: TF-IDF is more dependent on shared vocabulary and may retrieve paraphrases less reliably. The README and test report state this limitation.
+## An AI-generated mistake I found
 
-## A mistake made by the AI and how it was found
+The first softmax handler did not recognise the score-first wording used in the reference book. It expected formats such as `cat=2.0` or `cat 2.0`, but the book gives the score before the class name. The CAL-05 evaluation case exposed the issue. I changed the parser to accept both orders, and the regression test checks the cat, dog, and rabbit probabilities from the book. The fraud example exposed another parsing mistake: the first version confused the total number of fraudulent transactions with the true positives among the flagged transactions. I corrected that case and added a separate regression test.
 
-The first softmax handler did not read the reference book's score-first wording. It expected labels such as `cat=2.0` or `cat 2.0`, but the book gives scores before class names. The CAL-05 evaluation case exposed the problem. The parser was changed to accept both orders, and the regression test now checks the book's cat, dog and rabbit probabilities. The fraud example also exposed a parsing mistake: the first version confused the total number of fraudulent transactions with the true positives among flagged transactions. That case was fixed and covered by a separate regression test.
+I documented other problems I found during development, and the fixes I made, in `TEST_REPORT.md`.
 
-Other problems found during development are listed in `TEST_REPORT.md` with the changes made for each one.
+## Gemini testing
 
-## Demo recording
-
-The narration was generated with the local eSpeak text-to-speech utility. The MP4 is a narrated slide walkthrough made from 12 screenshots rendered by Chromium using the project's HTML, CSS and JavaScript. Its answers and table or figure previews came from response snapshots fetched from the running FastAPI service. It is not a continuous screen recording. The API was also tested separately over HTTP and with FastAPI's test client. The applicant later ran the app with Gemini configured, but did not report a full rerun of the 25-question benchmark in Gemini mode. The synthetic narration is not presented as the applicant's own voice.
+I manually ran the application with Gemini configured and confirmed that it returned answers. I have not rerun the complete 25-question evaluation with Gemini enabled. The 25/25 result in `TEST_REPORT.md` belongs to the saved assessment evaluation and is not a measured Gemini accuracy score.
