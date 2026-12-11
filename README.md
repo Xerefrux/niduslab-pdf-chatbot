@@ -75,7 +75,7 @@ GEMINI_TIMEOUT_SECONDS=45
 
 The application reads the key from the environment and sends it in the `x-goog-api-key` header. I keep the real key in my local `.env` file and do not commit that file or include the key in this repository. The Gemini adapter sends the question and up to six retrieved passages from the reference book, and instructs Gemini to answer from that material. If the request fails or Gemini returns no text, the application uses its local evidence answer instead.
 
-I configured my Gemini API key locally and manually ran the application in Gemini mode. It returned answers as expected during that check. I have not rerun all 25 evaluation questions with Gemini enabled, so the 25/25 result in `TEST_REPORT.md` is not a Gemini accuracy score.
+I configured my Gemini API key locally and manually ran the application in Gemini mode. It returned answers as expected during that check. I also ran `pytest -q` and `python scripts/run_evaluation.py` with `GEMINI_API_KEY` configured. All 31 tests passed, and all 25 evaluation cases passed. The automated test suite does not send live requests to Gemini. None of the 25 evaluation questions reaches Gemini's answer-generation function: the text, table, and figure questions use local structured-answer handlers, the calculation questions use Python handlers, and the out-of-book questions are rejected before Gemini is called. The 25/25 result therefore records the project's local answer and abstention paths running with Gemini configured; it does not measure Gemini-generated answer quality. I have not run a separate benchmark made up of questions that invoke Gemini.
 
 ## API
 
@@ -170,7 +170,7 @@ To rebuild the corpus and search index:
 python scripts/build_index.py --force
 ```
 
-The evaluation checks the expected answer terms and the source page, type, and label for each question. It writes the observed answers and citations to `tests/evaluation_results.json`. I recorded the current results in `TEST_REPORT.md`.
+The evaluation checks the expected answer terms and the source page, type, and label for each question. It writes the observed answers and citations to `tests/evaluation_results.json`. In my latest run, all 25 cases passed with `GEMINI_API_KEY` configured, but the cases exercise local handlers and do not measure Gemini generation. I recorded the results and the terminal warnings in `TEST_REPORT.md`.
 
 ## Project layout
 
@@ -192,7 +192,7 @@ I have not included the assessment PDF in the GitHub source archive because Nidu
 
 ## What I have not verified
 
-- I manually checked the application with Gemini enabled, but I have not measured Gemini's accuracy across the 25-question evaluation.
+- I have not measured Gemini answer quality with a separate evaluation set that actually invokes Gemini generation.
 - I have not built or run the Docker image.
 - TF-IDF retrieval is more dependent on shared vocabulary than a neural embedding model and may miss distant paraphrases.
 - Figure records are searchable descriptions, not image reproductions or pixel-level OCR.

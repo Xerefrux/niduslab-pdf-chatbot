@@ -13,7 +13,7 @@
 
 I ran the saved assessment evaluation and all 25 questions passed. Each category contains five questions. A case passes only when the expected answer terms are present and the source page, type, and label match the case definition.
 
-This is a small, hand-written assessment set. It measures these 25 questions, not every question an interviewer might ask. The 25/25 result is not a Gemini accuracy score.
+This is a small, hand-written assessment set. It measures these 25 questions, not every question an interviewer might ask. I ran it with `GEMINI_API_KEY` configured, but none of the 25 cases reaches Gemini's answer-generation function. The text, table, and figure cases are handled by local structured-answer logic, the calculation cases are handled by Python, and out-of-book cases are rejected before a Gemini request. The 25/25 result therefore does not measure Gemini-generated answer quality.
 
 ## Questions and expected answers
 
@@ -190,10 +190,11 @@ python scripts/run_evaluation.py
 ```
 
 - **Index:** 133 chunks and 31,320 sparse-vector features, built from all 48 pages and the curated records.
-- **Pytest:** 31 tests passed, including API validation, calculations, extraction, retrieval, and index-integrity checks.
-- **Assessment evaluation:** 25 of 25 questions passed, with five questions in each required category. This result is from the saved evaluation run, not a separate Gemini benchmark.
+- **Pytest:** 31 tests passed, including API validation, calculations, extraction, retrieval, and index-integrity checks. The run reported one `StarletteDeprecationWarning` related to the `httpx` integration in `starlette.testclient`; the warning recommends installing `httpx2`. The test suite does not send live requests to Gemini.
+- **Assessment evaluation:** 25 of 25 questions passed, with five questions in each required category. I ran the evaluation with `GEMINI_API_KEY` configured. The 25 cases are all handled before Gemini generation, so this result checks the local structured-answer handlers, Python calculations, and out-of-book rejection path, not Gemini-generated answers.
 - **HTTP check:** `/health` returned ready, and the loan-tree request returned Reject with Figure 7.1.1 on PDF page 33.
-- **Gemini:** I configured my API key locally and manually ran the application in Gemini mode. It returned answers as expected during that check. I did not rerun all 25 evaluation questions with Gemini enabled.
+- **Gemini:** I configured my API key locally and manually ran the application in Gemini mode. It returned answers as expected during that check. I have not run a separate evaluation set that sends its questions through Gemini generation.
+- **Additional evaluation warning:** `python scripts/run_evaluation.py` printed the Starlette deprecation warning and a PyMuPDF warning that the `fitz` API is deprecated and recommends `import pymupdf`. These warnings did not cause the evaluation to fail.
 - **Docker:** I included Docker configuration, but I have not built or run the image.
 - **Browser:** I tested the frontend in Chromium at 1440x1000, 768x1024, and 390x844. The table preview stayed inside its horizontal scroll region at phone width, the page itself did not overflow, and I did not see browser console or page errors.
 
@@ -208,7 +209,7 @@ python scripts/run_evaluation.py
 
 ## Limits of this evaluation
 
-- I have not run the full 25-question benchmark with Gemini enabled, so I do not claim a Gemini accuracy score.
+- I have not measured Gemini answer quality with a dedicated benchmark whose questions reach the Gemini generation function.
 - TF-IDF is sparse lexical retrieval, not neural sentence embeddings. It can miss paraphrases with little word overlap.
 - The figure records are saved descriptions, not pixel-level image understanding at question time.
 - The calculation handlers cover selected formulas from this book, not general symbolic mathematics.
